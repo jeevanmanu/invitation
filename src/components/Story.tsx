@@ -82,7 +82,7 @@ export function Couple() {
                   <Arch name={k} label={p.name} initials={<span className="foil relative font-script text-[9rem] leading-none">{p.initial}</span>} />
                 </motion.div></motion.div>
               </div>
-              <p className="mt-8 text-xs uppercase tracking-[.35em] text-gold">{p.role} · {p.from}</p>
+              <p className="mt-8 text-xs uppercase tracking-[.35em] text-gold">{p.role}</p>
               <h3 className="mt-2 font-script text-5xl">{p.name}</h3>
               <p className="mx-auto mt-4 max-w-sm font-serif text-xl leading-relaxed">{p.intro}</p>
               {p.hobbies && <p className="mt-3 text-sm tracking-wider">{p.hobbies}</p>}

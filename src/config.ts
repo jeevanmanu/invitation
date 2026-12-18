@@ -12,7 +12,6 @@ export const couple = {
     short: 'Akshay',
     initial: 'A',
     role: 'The Groom',
-    // from: 'Palakkad',
     intro: "Blessed with my family's love and prayers, I'm beginning a beautiful new chapter of life, and I'd love to have you be a part of it.",
     hobbies: '', // e.g. 'Cricket · Long drives · Filter coffee' (hidden while empty)
     parents: 'Son of Mrs. Bindu K. & Mr. V. Krishnanunni',
@@ -27,7 +26,6 @@ export const couple = {
     short: 'Nidhi',
     initial: 'N',
     role: 'The Bride',
-    // from: 'Kannur',
     intro: "With my family's love and blessings, I'm beginning a beautiful new journey with Akshay, and I'd love to have you celebrate it with us.",
     hobbies: '',
     parents: 'Daughter of Mrs. Mini P. & Mr. Anil Thampan',
