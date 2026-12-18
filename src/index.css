@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Layout: the two printed cards become two worlds: ivory + rose for the wedding, night green + gold leaf for the reception. */
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --color-ivory: #fbf7f0;
+  --color-beige: #efe3d3;
+  --color-blush: #e8c4c0;
+  --color-wine: #5e1624;
+  --color-wine-deep: #360b14;
+  --color-gold: #a67c2e;
+  --color-gold-light: #e2c583;
+  --color-night: #0f1a15;
+}
+
+body { background: var(--color-ivory); color: var(--color-wine); font-family: var(--font-sans); font-weight: 300; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+section[id] { scroll-margin-top: 1rem; }
+
+.foil {
+  background: linear-gradient(105deg, #8a6420 0%, #c9a24e 25%, #f3e2a6 45%, #b98d35 65%, #8a6420 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: foil 9s ease-in-out infinite alternate;
+  padding: 0 .12em;
+}
+@keyframes foil { to { background-position: 100% 0; } }
+
+.paper {
+  background-color: #fbf7f0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.petal { position: absolute; top: -6%; border-radius: 100% 0 100% 30%; background: linear-gradient(135deg, #f1c9c6, #c9797d); animation: fall linear infinite; will-change: transform; }
+@keyframes fall {
+  0% { transform: translate3d(0,0,0) rotate3d(1,1,1,0deg); opacity: 0; }
+  10% { opacity: .75; }
+  50% { transform: translate3d(5vw,55vh,0) rotate3d(1,1,1,280deg); }
+  100% { transform: translate3d(-3vw,112vh,0) rotate3d(1,1,1,600deg); opacity: 0; }
+}
+.spark { position: absolute; border-radius: 50%; background: #f3dc97; box-shadow: 0 0 10px 3px rgb(243 220 151 / .55); animation: spark ease-in-out infinite; }
+@keyframes spark { 0%,100% { opacity: .1; transform: translateY(0) scale(.7); } 50% { opacity: .9; transform: translateY(-24px) scale(1.1); } }
+.sway { animation: sway 11s ease-in-out infinite alternate; }
+@keyframes sway { to { transform: rotate(2.2deg) translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+  .petal, .spark { display: none; }
+}
